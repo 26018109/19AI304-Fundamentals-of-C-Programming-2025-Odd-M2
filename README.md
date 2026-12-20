@@ -56,7 +56,45 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <math.h>
+
+int main(void) {
+    double math, science, english;
+    const double eps = 1e-9; // Tolerance for floating-point boundary comparisons
+
+    printf("Enter marks for Math, Science, and English: ");
+    if (scanf("%lf %lf %lf", &math, &science, &english) != 3) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    double avg = (math + science + english) / 3.0;
+    char grade;
+
+    // Nested if-else with safe floating-point comparisons
+    if (avg >= 90.0 - eps) {
+        grade = 'A';
+    } else {
+        if (avg >= 75.0 - eps) {
+            grade = 'B';
+        } else {
+            if (avg >= 50.0 - eps) {
+                grade = 'C';
+            } else {
+                grade = 'F';
+            }
+        }
+    }
+
+    printf("Average: %.2f\n", avg);
+    printf("Grade:   %c\n", grade);
+
+    return 0;
+}
 # Output:
+<img width="585" height="89" alt="Screenshot 2026-12-20 130018" src="https://github.com/user-attachments/assets/966bc855-cb1e-487b-a2a2-6e0de06d155a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +126,20 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int num = 15;
+
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %2d = %d\n", num, i, num * i);
+    }
+
+    return 0;
+}
 # Output:
+<img width="152" height="301" alt="Screenshot 2026-12-20 130217" src="https://github.com/user-attachments/assets/f22ecbde-6e0d-4c03-b8a5-5df3af2e4823" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +182,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int n, is_prime = 1;
+
+    printf("Enter an integer: ");
+    if (scanf("%d", &n) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (n <= 1) {
+        is_prime = 0;
+    } else {
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) {
+                is_prime = 0;
+                break;
+            }
+        }
+    }
+
+    printf("%d is %s prime.\n", n, is_prime ? "a" : "not a");
+
+    return 0;
+}
 # Output:
+<img width="218" height="58" alt="Screenshot 2026-12-20 130353" src="https://github.com/user-attachments/assets/d02757b5-d0a1-47f6-a5ad-81928b7e683f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +258,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int n = 5;
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (i == 1) {
+                printf("%d", j);
+            } else if (i == n) {
+                printf("%d", n - j + 1);
+            } else if (j == 1) {
+                printf("%d", i);
+            } else if (j == n) {
+                printf("%d", n - i + 1);
+            } else {
+                printf(" ");
+            }
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
 # Output:
+<img width="62" height="153" alt="Screenshot 2026-12-20 130532" src="https://github.com/user-attachments/assets/9ebdf4b1-bcc4-4e23-80f4-ba2c9ad45ab2" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +337,39 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+# program
+#include <stdio.h>
+
+int main(void) {
+    int rows = 8;
+
+    for (int i = 0; i < rows; i++) {
+        // Leading spaces to center the pyramid
+        for (int s = 0; s < rows - i - 1; s++) {
+            printf("  ");
+        }
+
+        // Left side descending toward 0
+        for (int j = rows - i; j < rows; j++) {
+            printf("%d ", j);
+        }
+
+        // Center 0
+        printf("0");
+
+        // Right side ascending away from 0
+        for (int j = rows - 1; j >= rows - i; j--) {
+            printf(" %d", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+# output
+<img width="320" height="210" alt="Screenshot 2026-12-20 130806" src="https://github.com/user-attachments/assets/dfecd480-2f5f-4765-8a64-bb762be8c5cb" />
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
